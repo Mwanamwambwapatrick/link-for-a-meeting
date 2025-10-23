@@ -1,0 +1,92 @@
+body {
+  font-family: Arial, sans-serif;
+
+  /* ✅ UPDATED BACKGROUND SETTINGS */
+  background-image: url('img/WhatsApp\ Image\ 2025-10-23\ at\ 8.36.53\ AM.jpeg'); /* Make sure the image is in the 'img' folder */
+  background-size: cover;       /* Make the image cover the entire page */
+  background-position: center;  /* Center the image */
+  background-repeat: no-repeat; /* Don’t repeat the image */
+  background-attachment: center; /* Keep it fixed when scrolling */
+  background-color: #1462b1;    /* Fallback color if image doesn’t load */
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  background: rgba(136, 31, 31, 0.9); /* added slight transparency for better contrast */
+  padding: 18px;
+  border-radius: 15px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  width: 400px;
+}
+
+h1, p {
+  text-align: center;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.input-with-icon {
+  position: relative;
+}
+
+.input-with-icon i {
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  transform: translateY(-50%);
+  color: #555;
+}
+
+.input-with-icon input,
+.input-with-icon select {
+  width: 90%;
+  padding: 8px 8px 8px 30px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.checkbox-group {
+  margin: 10px 0;
+}
+
+.btn {
+  width: 100%;
+  padding: 10px;
+  background: #007bff;
+  color: rgb(20, 187, 76);
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.btn:hover {
+  background: #0056b3;
+}
+
+.error {
+  color: red;
+  font-size: 13px;
+  display: none;
+}
+
+.required {
+  color: red;
+}
+
+.login-link {
+  text-align: center;
+  margin-top: 10px;
+}

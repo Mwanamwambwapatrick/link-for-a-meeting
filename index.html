@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meeting Registration</title>
+
+  <!-- Font Awesome icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+
+      /* ✅ Background image settings */
+      background-image: url('img/WhatsApp\ Image\ 2025-10-23\ at\ 8.36.53\ AM.jpeg'); /* Make sure your image is in the img folder */
+      background-size: cover;       /* Make the image cover the screen */
+      background-position: center;  /* Center the image */
+      background-repeat: no-repeat; /* Prevent repeating */
+      background-attachment: center /* Keep it fixed when scrolling */
+      background-color: #1462b1;    /* Fallback color if image doesn't load */
+
+      /* Center form */
+      display: flex;
+      justify-content: center;
+      align-items: :center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: rgba(127, 26, 173, 0.9); /* Slight transparency for contrast */
+      padding: 15px;
+      border-radius: 18px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      width: 350px;
+      color: white;
+    }
+
+    h1, p {
+      text-align: center;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    .input-with-icon {
+      position: relative;
+    }
+
+    .input-with-icon i {
+      position: absolute;
+      top: 50%;
+      left: 10px;
+      transform: translateY(-50%);
+      color: #555;
+    }
+
+    .input-with-icon input,
+    .input-with-icon select {
+      width: 90%;
+      padding: 8px 8px 8px 30px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .checkbox-group {
+      margin: 10px 0;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 10px;
+      background: #007bff;
+      color: rgb(255, 255, 255);
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .btn:hover {
+      background: #0056b3;
+    }
+
+    .error {
+      color: yellow;
+      font-size: 13px;
+      display: none;
+    }
+
+    .required {
+      color: red;
+    }
+
+    .login-link {
+      text-align: center;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Meeting Registration</h1>
+    <p>Register to attend our upcoming meeting</p>
+
+    <form id="registrationForm">
+
+      <div class="form-group">
+        <label for="fullName">Full Name <span class="required">*</span></label>
+        <div class="input-with-icon">
+          <i class="fas fa-user"></i>
+          <input type="text" id="fullName" placeholder="Enter your full name">
+        </div>
+        <div class="error" id="nameError">Please enter your full name</div>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number <span class="required">*</span></label>
+        <div class="input-with-icon">
+          <i class="fas fa-phone"></i>
+          <input type="tel" id="phone" placeholder="Enter your phone number">
+        </div>
+        <div class="error" id="phoneError">Please enter a valid phone number</div>
+      </div>
+
+      <div class="form-group">
+        <label for="location">Location <span class="required">*</span></label>
+        <div class="input-with-icon">
+          <i class="fas fa-map-marker-alt"></i>
+          <select id="location">
+            <option value="">Select your location</option>
+            <option value="Solwezi">Solwezi</option>
+            <option value="Lusaka">Lusaka</option>
+            <option value="Copperbelt">Copperbelt</option>
+            <option value="Dubai">Dubai</option>
+            <option value="Paris">Paris</option>
+            <option value="Berlin">Berlin</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="error" id="locationError">Please select your location</div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address <span class="required">*</span></label>
+        <div class="input-with-icon">
+          <i class="fas fa-envelope"></i>
+          <input type="email" id="email" placeholder="Enter your email">
+        </div>
+        <div class="error" id="emailError">Please enter a valid email</div>
+      </div>
+
+      <div class="checkbox-group">
+        <input type="checkbox" id="terms">
+        <label for="terms">I accept all the <a href="#">Terms and Conditions</a></label>
+      </div>
+      <div class="error" id="termsError">You must accept the terms</div>
+
+      <button type="submit" class="btn">Register</button>
+
+      <div class="login-link">
+        Already registered? <a href="#">View meeting details</a>
+      </div>
+    </form>
+  </div>
+
+  <!-- JavaScript for form validation -->
+  <script>
+    document.getElementById('registrationForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      let valid = true;
+
+      const name = document.getElementById('fullName').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const location = document.getElementById('location').value;
+      const terms = document.getElementById('terms').checked;
+
+      document.querySelectorAll('.error').forEach(err => err.style.display = 'none');
+
+      if (name === '') {
+        document.getElementById('nameError').style.display = 'block';
+        valid = false;
+      }
+
+      if (phone === '' || !/^[0-9]{9,}$/.test(phone)) {
+        document.getElementById('phoneError').style.display = 'block';
+        valid = false;
+      }
+
+      if (email === '' || !/\S+@\S+\.\S+/.test(email)) {
+        document.getElementById('emailError').style.display = 'block';
+        valid = false;
+      }
+
+      if (location === '') {
+        document.getElementById('locationError').style.display = 'block';
+        valid = false;
+      }
+
+      if (!terms) {
+        document.getElementById('termsError').style.display = 'block';
+        valid = false;
+      }
+
+      if (valid) {
+        alert('Registration Successful!');
+        this.reset();
+      }
+    });
+  </script>
+
+</body>
+</html>

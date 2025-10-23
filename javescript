@@ -1,0 +1,53 @@
+vdocument.getElementById('registrationForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Reset errors
+    document.querySelectorAll('.error').forEach(error => {
+        error.style.display = 'none';
+    });
+    
+    let isValid = true;
+    
+    // Validate name
+    const name = document.getElementById('fullName').value.trim();
+    if (name === '') {
+        document.getElementById('nameError').style.display = 'block';
+        isValid = false;
+    }
+    
+    // Validate phone
+    const phone = document.getElementById('phone').value.trim();
+    const phonePattern = /^[\+]?[1-9][\d]{0,15}$/;
+    if (!phonePattern.test(phone.replace(/[-\s\(\)]/g, ''))) {
+        document.getElementById('phoneError').style.display = 'block';
+        isValid = false;
+    }
+    
+    // Validate location
+    const location = document.getElementById('location').value;
+    if (location === '') {
+        document.getElementById('locationError').style.display = 'block';
+        isValid = false;
+    }
+    
+    // Validate email
+    const email = document.getElementById('email').value.trim();
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email)) {
+        document.getElementById('emailError').style.display = 'block';
+        isValid = false;
+    }
+    
+    // Validate terms
+    const terms = document.getElementById('terms').checked;
+    if (!terms) {
+        document.getElementById('termsError').style.display = 'block';
+        isValid = false;
+    }
+    
+    if (isValid) {
+        // In a real application, you would send the data to a server here
+        alert('Registration successful! We look forward to seeing you at the meeting.');
+        document.getElementById('registrationForm').reset();
+    }
+});
